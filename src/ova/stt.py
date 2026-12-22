@@ -69,6 +69,23 @@ class Transcriber:
         """No more segments; iteration ends once the queued ones are done."""
         self._jobs.put(None)
 
+    def ready(self) -> Iterator[Line]:
+        """Lines finished so far, without waiting. Call before `close`."""
+        while True:
+            alive = self._process.is_alive()
+            try:
+                line = self._lines.get_nowait()
+            except queue.Empty:
+                if not alive:
+                    raise self._died() from None
+                return
+            yield line
+
+    def _died(self) -> RuntimeError:
+        # Nobody reads the jobs any more; do not wait to flush them.
+        self._jobs.cancel_join_thread()
+        return RuntimeError("Whisper worker died")
+
     def __iter__(self) -> Iterator[Line]:
         while True:
             alive = self._process.is_alive()
@@ -76,9 +93,7 @@ class Transcriber:
                 line = self._lines.get(timeout=0.5)
             except queue.Empty:
                 if not alive:
-                    # Nobody reads the jobs any more; do not wait to flush them.
-                    self._jobs.cancel_join_thread()
-                    raise RuntimeError("Whisper worker died") from None
+                    raise self._died() from None
                 continue
             if line is None:
                 self._process.join()
