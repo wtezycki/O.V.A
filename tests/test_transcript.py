@@ -17,7 +17,7 @@ def test_jsonl_gets_one_object_per_line(tmp_path):
 def test_markdown_labels_channels_and_sorts_by_time():
     text = markdown([Line("others", 3725.0, 3726.0, "Hej"), Line("me", 5.0, 6.0, "Hi")])
     assert text.splitlines() == [
-        "**[00:00:05] Ja:** Hi",
+        "**[00:00:05] Me:** Hi",
         "",
-        "**[01:02:05] Inni:** Hej",
+        "**[01:02:05] Others:** Hej",
     ]

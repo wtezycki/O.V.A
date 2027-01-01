@@ -4,7 +4,7 @@
 
 O.V.A (On-Device Voice Assistant) listens to your online meetings (Google Meet, Teams, Zoom, or anything else that plays sound on your computer). It produces a live transcript, tells speakers apart, and writes structured notes with decisions and action items. It does not join the call as a bot, needs no integration with the meeting platform, and never sends audio or text to the cloud.
 
-> **Status:** early development. Working today: `ova record --from-wav` (plus `--mic-wav` for your own voice) replays a recording through voice activity detection and Whisper, and writes a JSONL and Markdown transcript. Live capture, AI notes, and the desktop window are next. See [Roadmap](#roadmap).
+> **Status:** early development. Working today: `ova record --live` transcribes your microphone and system audio as you speak. It reads both from [ova-daemon](https://github.com/wtezycki/ova-daemon), which must be running. `ova record --from-wav` (plus `--mic-wav` for your own voice) does the same for recordings. Both write a JSONL and Markdown transcript. Without an NVIDIA GPU, add `--model small`. AI notes and the desktop window are next. See [Roadmap](#roadmap).
 
 ## Benchmarks
 

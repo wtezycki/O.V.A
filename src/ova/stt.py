@@ -3,6 +3,7 @@
 import multiprocessing
 import os
 import queue
+import signal
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -26,6 +27,8 @@ def _add_cuda_libs_to_env() -> None:
 
 
 def _work(jobs, lines, model: str, device: str, language: str | None) -> None:
+    # Ctrl+C reaches the whole process group; the parent decides when to stop.
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
     from faster_whisper import WhisperModel
 
     whisper = WhisperModel(model, device=device, compute_type="int8")

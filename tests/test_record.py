@@ -24,7 +24,7 @@ def test_record_from_wav_writes_transcript(tmp_path):
         assert 0 <= mine[0]["t0"] < mine[-1]["t1"] <= 11.5
         assert "country" in " ".join(row["text"] for row in mine).lower()
     text = (tmp_path / "transcript.md").read_text(encoding="utf-8")
-    assert "Inni:" in text and "Ja:" in text
+    assert "Others:" in text and "Me:" in text
 
 
 def test_record_saves_lines_before_the_audio_ends(tmp_path, monkeypatch):
