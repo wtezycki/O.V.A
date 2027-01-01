@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-LABELS = {"me": "Ja", "others": "Inni"}  # microphone, loopback
+LABELS = {"me": "Me", "others": "Others"}  # microphone, loopback
 
 
 @dataclass
